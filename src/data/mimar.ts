@@ -26,8 +26,8 @@ export const STUDIO_INFO = {
 } as const;
 
 export const STUDIO_STATS = [
-  { value: "10+ Yrs", label: "Crafting modern spaces (Est. 2013)" },
-  { value: "150+", label: "Projects delivered" },
+  { value: "10+ Yrs", label: "Interior & turnkey expertise" },
+  { value: "Est. 2013", label: "Bengaluru architecture studio" },
   { value: "360°", label: "Concept to turnkey handover" },
   { value: "Direct", label: "Dedicated designer & PM" },
 ] as const;

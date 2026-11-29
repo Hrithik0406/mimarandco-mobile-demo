@@ -41,7 +41,7 @@ export function InquiryForm() {
           30-Second Project Enquiry
         </div>
         <h2 className="font-serif text-[30px] font-semibold leading-tight text-[#141413]">
-          Book Your Bengaluru Site Visit
+          Request a Bengaluru Site Visit
         </h2>
         <p className="mt-1 text-sm text-[#5c5953]">
           Share your property details below to prepare an instant WhatsApp
