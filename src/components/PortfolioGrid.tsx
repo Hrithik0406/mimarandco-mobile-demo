@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { PROJECTS, type ProjectCategory } from "@/data/mimar";
+import { PROJECTS, STUDIO_INFO, type ProjectCategory } from "@/data/mimar";
 
 type FilterValue = "all" | ProjectCategory;
 
@@ -22,14 +22,27 @@ export function PortfolioGrid() {
 
   return (
     <section id="portfolio" className="border-t border-[#e4dfd6] py-7">
-      <div className="mb-4">
-        <h2 className="font-serif text-[28px] font-semibold leading-tight text-[#141413] sm:text-4xl">
-          Selected Bengaluru Spaces
-        </h2>
-        <p className="mt-1 max-w-xl text-sm text-[#5c5953]">
-          Fast-loading mobile showcase — zero 5-second waits for villa and
-          apartment clients.
-        </p>
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#85603b]">
+            Sample Layout Preview
+          </div>
+          <h2 className="font-serif text-[28px] font-semibold leading-tight text-[#141413] sm:text-4xl">
+            Portfolio Showcase Format
+          </h2>
+          <p className="mt-1 max-w-xl text-sm text-[#5c5953]">
+            Sample layout cards showing how your real Bengaluru projects from
+            Instagram can load instantaneously on mobile.
+          </p>
+        </div>
+        <a
+          href={STUDIO_INFO.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center rounded-full border border-[#e4dfd6] bg-white px-4 py-2 text-xs font-bold text-[#141413] transition-colors hover:border-[#141413]"
+        >
+          View Real Work on Instagram →
+        </a>
       </div>
 
       <div

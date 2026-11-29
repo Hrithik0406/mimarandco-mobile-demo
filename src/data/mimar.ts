@@ -7,7 +7,6 @@ export interface ProjectItem {
   title: string;
   category: ProjectCategory;
   tag: string;
-  location: string;
   description: string;
   image: string;
   alt: string;
@@ -21,82 +20,79 @@ export const STUDIO_INFO = {
   phoneHref: "tel:+919972706087",
   whatsappNumber: "919972706087",
   email: "info.mimarandco@gmail.com",
+  instagramUrl: "https://www.instagram.com/mimarandco?igsh=MWp2MXJvaTBnZjEweQ==",
   city: "Bengaluru",
-  experience: "9+ Years of Expertise",
+  experience: "10+ Years · Est. 2013",
 } as const;
 
 export const STUDIO_STATS = [
-  { value: "9+ Yrs", label: "Architecture-driven expertise" },
+  { value: "10+ Yrs", label: "Crafting modern spaces (Est. 2013)" },
+  { value: "150+", label: "Projects delivered" },
   { value: "360°", label: "Concept to turnkey handover" },
-  { value: "3+ / Wk", label: "Supervised site visits" },
-  { value: "5 Days", label: "Line-itemed BOQ & proposal" },
+  { value: "Direct", label: "Dedicated designer & PM" },
 ] as const;
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "bespoke-villa",
-    title: "Bespoke Villa Residence",
+    id: "sample-villa",
+    title: "Sample: Residential Villa",
     category: "residential",
-    tag: "Residential · Turnkey Villa",
-    location: "Indiranagar, Bengaluru",
+    tag: "Sample Layout · Turnkey Villa",
     description:
-      "Custom millwork, natural stone surfaces, and warm architectural lighting.",
+      "Placeholder layout for custom millwork, natural stone surfaces, and warm architectural lighting.",
     image: `${BASE_PATH}/images/resident.jpg`,
-    alt: "Bespoke Villa Residence designed by Mimar & Co. in Bengaluru",
+    alt: "Sample residential villa interior layout",
   },
   {
-    id: "master-suite",
-    title: "Minimalist Master Suite",
+    id: "sample-suite",
+    title: "Sample: Minimalist Suite",
     category: "residential",
-    tag: "Residential · 3BHK / 4BHK",
-    location: "HSR Layout, Bengaluru",
+    tag: "Sample Layout · 3BHK / 4BHK",
     description:
-      "Acoustic paneling, concealed storage, and refined neutral textures.",
+      "Placeholder layout for acoustic paneling, concealed storage, and refined neutral textures.",
     image: `${BASE_PATH}/images/bedroom.jpg`,
-    alt: "Minimalist Master Suite interior by Mimar & Co.",
+    alt: "Sample minimalist bedroom suite layout",
   },
   {
-    id: "whitefield-studio",
-    title: "Whitefield Co-Working Studio",
+    id: "sample-commercial",
+    title: "Sample: Commercial Studio",
     category: "commercial",
-    tag: "Commercial · Whitefield",
-    location: "Whitefield, Bengaluru",
+    tag: "Sample Layout · Workspace",
     description:
-      "High-ergonomics collaborative zones built for brand identity and focus.",
+      "Placeholder layout for ergonomic collaborative zones built around brand identity.",
     image: `${BASE_PATH}/images/commercial.jpg`,
-    alt: "Co-Working Space in Whitefield designed by Mimar & Co.",
+    alt: "Sample commercial workspace layout",
   },
   {
-    id: "urban-loft",
-    title: "Urban Loft Transformation",
+    id: "sample-loft",
+    title: "Sample: Urban Renovation",
     category: "residential",
-    tag: "Renovation · Indiranagar",
-    location: "Indiranagar, Bengaluru",
+    tag: "Sample Layout · Renovation",
     description:
-      "Structural reconfiguration with modular kitchen and open living flow.",
+      "Placeholder layout for structural reconfiguration, modular kitchen, and open living flow.",
     image: `${BASE_PATH}/images/loft.jpg`,
-    alt: "Urban Loft Renovation in Bengaluru by Mimar & Co.",
+    alt: "Sample urban renovation layout",
   },
 ];
 
 export const PROCESS_STEPS = [
   {
-    step: "01 · Within 48 Hours",
+    step: "01 · Site Assessment",
     title: "Site Visit & Brief",
     description:
-      "We measure, photograph, and deliver a written observation brief before leaving.",
+      "On-site measurement, photography, and a structured design brief tailored to your space.",
   },
   {
-    step: "02 · Within 5 Days",
-    title: "Detailed BOQ",
+    step: "02 · Concept & BOQ",
+    title: "Detailed Proposal",
     description:
-      "Line-itemed scope proposal and multiple design concepts with written sign-off.",
+      "Line-itemed scope proposal and multiple design directions reviewed for your sign-off.",
   },
   {
-    step: "03 · 3+ Visits / Week",
+    step: "03 · Turnkey Delivery",
     title: "Supervised Execution",
     description:
-      "Formal vendor procurement, weekly site supervision, and final walkthrough.",
+      "Vetted vendor procurement, supervised site progress, and final walkthrough handover.",
   },
 ] as const;
 

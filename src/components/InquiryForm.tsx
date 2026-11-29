@@ -35,17 +35,17 @@ export function InquiryForm() {
   }
 
   return (
-    <section id="inquiry" className="border-t border-[#e4dfd6] py-7">
+    <section id="enquiry" className="border-t border-[#e4dfd6] py-7">
       <div className="rounded-[14px] border border-[#e4dfd6] bg-white p-5 shadow-[0_12px_30px_rgba(20,20,19,0.05)] sm:p-7">
         <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#85603b]">
-          30-Second Project Inquiry
+          30-Second Project Enquiry
         </div>
         <h2 className="font-serif text-[30px] font-semibold leading-tight text-[#141413]">
           Book Your Bengaluru Site Visit
         </h2>
         <p className="mt-1 text-sm text-[#5c5953]">
-          Share your property details below for a 4-hour callback or instant
-          WhatsApp brief.
+          Share your property details below to prepare an instant WhatsApp
+          project brief.
         </p>
 
         <form
@@ -81,6 +81,8 @@ export function InquiryForm() {
               id="lead-phone"
               type="tel"
               required
+              pattern="[0-9+\s()-]{8,16}"
+              title="Enter a valid 10-digit phone or WhatsApp number"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+91 98XXX XXXXX"
@@ -159,9 +161,8 @@ export function InquiryForm() {
 
         {waUrl && (
           <div className="mt-4 rounded-[10px] border border-[#b9dfc0] bg-[#eef6ef] p-3.5 text-sm text-[#1f4d28]">
-            <strong>Inquiry Prepared!</strong> Your brief is ready — tap below
-            to send it directly to Mimar &amp; Co. on WhatsApp for a 4-hour
-            response:
+            <strong>Enquiry Prepared!</strong> Your brief is ready — tap below
+            to send it directly to Mimar &amp; Co. on WhatsApp:
             <div className="mt-2.5">
               <a
                 href={waUrl}

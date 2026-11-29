@@ -37,7 +37,7 @@ export default function HomePage() {
         </a>
 
         <a
-          href="#inquiry"
+          href="#enquiry"
           className="rounded-full bg-[#141413] px-3.5 py-2 text-xs font-bold tracking-[0.04em] text-white transition-colors hover:bg-[#2c2b28]"
         >
           Book Consultation
@@ -48,7 +48,8 @@ export default function HomePage() {
         {/* Hero */}
         <section className="pb-7 pt-5">
           <div className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#85603b]">
-            {STUDIO_INFO.city} · 9+ Years · Architecture-Driven Interiors
+            {STUDIO_INFO.city} · {STUDIO_INFO.experience} · Architecture-Driven
+            Interiors
           </div>
           <h1 className="font-serif text-[34px] font-semibold leading-[1.06] text-[#141413] sm:text-[52px]">
             Your Space, Designed with Intention. Delivered without Compromise.
@@ -61,16 +62,16 @@ export default function HomePage() {
 
           <div className="my-4 flex flex-wrap gap-2.5">
             <a
-              href="#inquiry"
+              href="#enquiry"
               className="inline-flex items-center justify-center rounded-full bg-[#141413] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#2c2b28]"
             >
-              Get Free Site Visit &amp; BOQ
+              Request Site Visit &amp; BOQ
             </a>
             <a
               href="#portfolio"
               className="inline-flex items-center justify-center rounded-full border border-[#e4dfd6] bg-white px-5 py-3 text-sm font-bold text-[#141413] transition-colors hover:border-[#141413]"
             >
-              View Bengaluru Projects
+              View Sample Layout
             </a>
           </div>
 
@@ -86,7 +87,7 @@ export default function HomePage() {
             <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-[10px] bg-[#141413]/80 px-3.5 py-2.5 text-xs text-white backdrop-blur-md">
               <span>{STUDIO_INFO.subhead}</span>
               <span className="font-bold text-[#e8c396]">
-                4-Hr Query Guarantee
+                Bengaluru Studio
               </span>
             </div>
           </div>
@@ -131,7 +132,8 @@ export default function HomePage() {
               <ul className="mt-3 grid gap-2 text-[13px] text-[#ede8df]">
                 <li className="flex items-start gap-2">
                   <span className="font-bold text-[#e8c396]">✓</span>
-                  Site visit &amp; written brief within 48 hours of enquiry
+                  Direct collaboration with a dedicated designer &amp; project
+                  manager
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="font-bold text-[#e8c396]">✓</span>
@@ -139,7 +141,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="font-bold text-[#e8c396]">✓</span>
-                  Formal POs &amp; minimum two vetted vendor quotes
+                  Structured vendor procurement and supervised site execution
                 </li>
               </ul>
             </div>
@@ -205,7 +207,15 @@ export default function HomePage() {
           Architectural &amp; Interior Design Studio, Bengaluru
         </div>
         <div className="mt-1">
-          {STUDIO_INFO.phoneDisplay} · {STUDIO_INFO.email}
+          {STUDIO_INFO.phoneDisplay} · {STUDIO_INFO.email} ·{" "}
+          <a
+            href={STUDIO_INFO.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#e8c396] underline-offset-2 hover:underline"
+          >
+            Instagram
+          </a>
         </div>
       </footer>
 
@@ -229,10 +239,10 @@ export default function HomePage() {
           WhatsApp
         </a>
         <a
-          href="#inquiry"
+          href="#enquiry"
           className="flex-1 rounded-[10px] bg-[#141413] py-2.5 text-center text-[13px] font-bold text-white"
         >
-          Free Quote
+          Enquire
         </a>
       </nav>
     </>

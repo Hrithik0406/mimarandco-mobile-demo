@@ -19,14 +19,14 @@ const lato = Lato({
 export const metadata: Metadata = {
   title: "Mimar & Co. | Architecture-Driven Interiors in Bengaluru",
   description:
-    "Mimar & Co. — Bengaluru's boutique interior architecture & turnkey execution studio. 9+ years of expertise. Book a site visit & line-itemed BOQ.",
+    "Mimar & Co. — Bengaluru's boutique interior architecture & turnkey execution studio. 10+ years of expertise (Est. 2013). Book a site visit & line-itemed BOQ.",
   alternates: {
     canonical: "https://www.mimarandco.in/",
   },
   openGraph: {
     title: "Mimar & Co. | Architecture-Driven Interiors in Bengaluru",
     description:
-      "Modern · Functional · Refined. Named designer, named project manager, documented BOQ in 5 working days.",
+      "Modern · Functional · Refined. Architecture-driven interiors in Bengaluru since 2013.",
     url: "https://www.mimarandco.in/",
     siteName: "Mimar & Co.",
     locale: "en_IN",
