@@ -1,69 +1,240 @@
 import Image from "next/image";
+import { PortfolioGrid } from "@/components/PortfolioGrid";
+import { InquiryForm } from "@/components/InquiryForm";
+import {
+  BASE_PATH,
+  PROCESS_STEPS,
+  STUDIO_INFO,
+  STUDIO_STATS,
+} from "@/data/mimar";
 
-export default function Home() {
+export default function HomePage() {
+  const waQuickHref = `https://wa.me/${STUDIO_INFO.whatsappNumber}?text=${encodeURIComponent(
+    "Hi Mimar & Co., I'd like to book a site visit in Bengaluru."
+  )}`;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      {/* Sticky Glass Header */}
+      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-[#e4dfd6] bg-[#f8f6f2]/90 px-4 py-3 backdrop-blur-md">
+        <a href="#" className="flex items-center gap-2.5">
+          <Image
+            src={`${BASE_PATH}/images/logo-dark.png`}
+            alt="Mimar & Co. Logo"
+            width={34}
+            height={34}
+            className="h-[34px] w-[34px] object-contain"
+            priority
+          />
+          <div className="flex flex-col leading-none">
+            <span className="font-serif text-[19px] font-semibold tracking-[0.03em] text-[#141413]">
+              {STUDIO_INFO.name}
+            </span>
+            <span className="mt-0.5 text-[10px] uppercase tracking-[0.14em] text-[#5c5953]">
+              {STUDIO_INFO.tagline}
+            </span>
+          </div>
+        </a>
+
+        <a
+          href="#inquiry"
+          className="rounded-full bg-[#141413] px-3.5 py-2 text-xs font-bold tracking-[0.04em] text-white transition-colors hover:bg-[#2c2b28]"
+        >
+          Book Consultation
+        </a>
+      </header>
+
+      <main className="mx-auto max-w-[960px] px-4 sm:px-6">
+        {/* Hero */}
+        <section className="pb-7 pt-5">
+          <div className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#85603b]">
+            {STUDIO_INFO.city} · 9+ Years · Architecture-Driven Interiors
+          </div>
+          <h1 className="font-serif text-[34px] font-semibold leading-[1.06] text-[#141413] sm:text-[52px]">
+            Your Space, Designed with Intention. Delivered without Compromise.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-[#5c5953]">
+            Mimar &amp; Co. is Bengaluru’s boutique interior architecture and
+            project management studio — where every decision is deliberate,
+            every BOQ is line-itemed, and every space is built to endure.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+
+          <div className="my-4 flex flex-wrap gap-2.5">
+            <a
+              href="#inquiry"
+              className="inline-flex items-center justify-center rounded-full bg-[#141413] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#2c2b28]"
+            >
+              Get Free Site Visit &amp; BOQ
+            </a>
+            <a
+              href="#portfolio"
+              className="inline-flex items-center justify-center rounded-full border border-[#e4dfd6] bg-white px-5 py-3 text-sm font-bold text-[#141413] transition-colors hover:border-[#141413]"
+            >
+              View Bengaluru Projects
+            </a>
+          </div>
+
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#e6e0d5] shadow-[0_16px_36px_rgba(20,20,19,0.1)]">
             <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+              src={`${BASE_PATH}/images/hero.jpg`}
+              alt="Luxury residential interior by Mimar & Co. in Bengaluru"
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 920px"
+              className="object-cover"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-[10px] bg-[#141413]/80 px-3.5 py-2.5 text-xs text-white backdrop-blur-md">
+              <span>{STUDIO_INFO.subhead}</span>
+              <span className="font-bold text-[#e8c396]">
+                4-Hr Query Guarantee
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* Trust Metrics */}
+        <section
+          aria-label="Studio Metrics"
+          className="mb-8 mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+        >
+          {STUDIO_STATS.map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-xl border border-[#e4dfd6] bg-white p-3.5"
+            >
+              <div className="font-serif text-[28px] font-semibold leading-none text-[#141413]">
+                {stat.value}
+              </div>
+              <div className="mt-1 text-xs text-[#5c5953]">{stat.label}</div>
+            </div>
+          ))}
+        </section>
+
+        {/* Filterable Portfolio */}
+        <PortfolioGrid />
+
+        {/* Studio Difference */}
+        <section className="border-t border-[#e4dfd6] py-7">
+          <div className="grid gap-5 rounded-[14px] bg-[#181715] p-5 text-[#f8f6f2] sm:grid-cols-[1.2fr_1fr] sm:items-center sm:p-7">
+            <div>
+              <div className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#e8c396]">
+                Our Studio Standard
+              </div>
+              <h2 className="font-serif text-[30px] font-semibold leading-[1.1] sm:text-[34px]">
+                We are not a platform. We are a studio.
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#ccc5b9]">
+                No call-center handoffs or generic catalogues. You work directly
+                with a named designer and a named project manager across
+                Bengaluru.
+              </p>
+              <ul className="mt-3 grid gap-2 text-[13px] text-[#ede8df]">
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-[#e8c396]">✓</span>
+                  Site visit &amp; written brief within 48 hours of enquiry
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-[#e8c396]">✓</span>
+                  Transparent, line-itemed BOQ — no vague lump sums
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="font-bold text-[#e8c396]">✓</span>
+                  Formal POs &amp; minimum two vetted vendor quotes
+                </li>
+              </ul>
+            </div>
+
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[10px]">
+              <Image
+                src={`${BASE_PATH}/images/brand.jpg`}
+                alt="Mimar & Co. interior craftsmanship"
+                fill
+                loading="lazy"
+                sizes="(max-width: 640px) 100vw, 400px"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Process */}
+        <section className="border-t border-[#e4dfd6] py-7">
+          <div className="mb-4">
+            <h2 className="font-serif text-[28px] font-semibold leading-tight text-[#141413] sm:text-4xl">
+              One Team. One Process.
+            </h2>
+            <p className="mt-1 text-sm text-[#5c5953]">
+              Documented accountability from first measurement to final
+              handover.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {PROCESS_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-xl border border-[#e4dfd6] bg-white p-3.5"
+              >
+                <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#85603b]">
+                  {item.step}
+                </div>
+                <h3 className="mt-1 font-serif text-xl font-semibold text-[#141413]">
+                  {item.title}
+                </h3>
+                <p className="mt-1 text-[13px] leading-relaxed text-[#5c5953]">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Integrated Lead Form */}
+        <InquiryForm />
       </main>
-    </div>
+
+      <footer className="mt-7 bg-[#181715] px-4 py-6 text-center text-[13px] text-[#bfb8ac]">
+        <Image
+          src={`${BASE_PATH}/images/logo-light.png`}
+          alt="Mimar & Co."
+          width={38}
+          height={38}
+          className="mx-auto mb-2 h-[38px] w-[38px] object-contain"
+        />
+        <div>
+          <strong className="text-white">Mimar &amp; Co.</strong> ·
+          Architectural &amp; Interior Design Studio, Bengaluru
+        </div>
+        <div className="mt-1">
+          {STUDIO_INFO.phoneDisplay} · {STUDIO_INFO.email}
+        </div>
+      </footer>
+
+      {/* Sticky Mobile Action Bar */}
+      <nav
+        aria-label="Quick mobile actions"
+        className="fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-[#e4dfd6] bg-white/95 px-3 py-2.5 backdrop-blur-md md:hidden"
+      >
+        <a
+          href={STUDIO_INFO.phoneHref}
+          className="flex-1 rounded-[10px] bg-[#f1ede6] py-2.5 text-center text-[13px] font-bold text-[#141413]"
+        >
+          Call
+        </a>
+        <a
+          href={waQuickHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 rounded-[10px] bg-[#1f7a4c] py-2.5 text-center text-[13px] font-bold text-white"
+        >
+          WhatsApp
+        </a>
+        <a
+          href="#inquiry"
+          className="flex-1 rounded-[10px] bg-[#141413] py-2.5 text-center text-[13px] font-bold text-white"
+        >
+          Free Quote
+        </a>
+      </nav>
+    </>
   );
 }
